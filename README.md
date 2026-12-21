@@ -7,8 +7,8 @@ Oltalama (phishing) siteleri, kullanıcıların kimlik ve finans bilgilerini ele
 
 ## Veri Kaynağı
 - **Veri Seti:** UCI Phishing Websites (11.055 örnek, 30 özellik)
-  - OpenML (ID: `4534`): [https://www.openml.org/d/4534](https://www.openml.org/d/4534)
-  - UCI Machine Learning Repository: [https://archive.ics.uci.edu/ml/datasets/phishing+websites](https://archive.ics.uci.edu/ml/datasets/phishing+websites)
+  - OpenML (ID: `4534`): https://www.openml.org/d/4534
+  - UCI Machine Learning Repository: https://archive.ics.uci.edu/ml/datasets/phishing+websites
 - **Etiket Dönüşümü:** Orijinal veride `-1` phishing ve `1` güvenli olarak tanımlanmıştır; modellemede `1 = Phishing (4.898 örnek)` ve `0 = Güvenli (6.157 örnek)` olacak şekilde dönüştürülmüştür.
 - **Yerel Önbellek:** Kod ilk çalışmada veriyi indirip `data/phishing_websites.csv` dosyasına kaydeder; sonraki çalıştırmalarda internet olmadan yerelden okur.
 
@@ -24,9 +24,10 @@ phishing-model-comparison/
 │   ├── gridsearch_results.json
 │   └── MODEL_CARD.md
 ├── .gitignore
-├── akis_semasi.png
+├── akis_semasi.jpeg
 ├── main.py
 ├── NOTLAR.md
+├── RAPOR.pdf
 ├── README.md
 └── requirements.txt
 ```
@@ -60,12 +61,6 @@ python main.py
 
 - **Bonus (`GridSearchCV`):** En iyi model olan `RandomForest`, `{'model__max_depth': 25, 'model__min_samples_split': 2, 'model__n_estimators': 100}` parametreleriyle F1 skorunu `0.9657` seviyesinden **`0.9659`** seviyesine taşıdı (`+0.0002`).
 - **Öne Çıkan Gözlem:** Tüm modellerde Precision değerinin Recall değerinden yüksek çıkması, varsayılan 0.5 karar eşiğinde modelin phishing kaçırmaya (False Negative) güvenli siteyi yanlış engellemekten daha eğilimli olduğunu göstermektedir.
-- Görsel karşılaştırma: `outputs/comparison_chart.png`
-- Detaylı model kartı: `outputs/MODEL_CARD.md`
-
-![Model Karşılaştırma Grafiği](outputs/comparison_chart.png)
-
-- **Bonus (`GridSearchCV`):** En iyi model olan `RandomForest`, `{'model__max_depth': 25, 'model__min_samples_split': 2, 'model__n_estimators': 100}` parametreleriyle F1 skorunu `0.9657` seviyesinden **`0.9659`** seviyesine taşıdı (`+0.0002`).
 - Görsel karşılaştırma: `outputs/comparison_chart.png`
 - Detaylı model kartı: `outputs/MODEL_CARD.md`
 
